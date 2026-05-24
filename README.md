@@ -81,14 +81,30 @@ A systematic security review of the codebase as it stands. No git diff — evalu
 
 ## Installation
 
-**Per-project** (applies only to one repo):
-```
-cp *.md /path/to/your/project/.claude/commands/
+Clone the repo anywhere, then run the install script for your platform. It copies all commands to `~/.claude/commands/` (global — available in every Claude Code session) and skips the README.
+
+**macOS / Linux (Debian/Ubuntu)**
+```bash
+git clone https://github.com/phantomlimb717/claude-commands-tools
+cd claude-commands-tools
+./install.sh
 ```
 
-**Global** (available in every Claude Code session):
+**Windows 11 (PowerShell)**
+```powershell
+git clone https://github.com/phantomlimb717/claude-commands-tools
+cd claude-commands-tools
+.\install.ps1
 ```
-cp *.md ~/.claude/commands/
+
+> If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` first.
+
+The scripts detect their own location so they work regardless of where you cloned the repo. Installed commands land in `~/.claude/commands/` on macOS/Linux and `%USERPROFILE%\.claude\commands\` on Windows.
+
+**To update later**, pull and re-run the script — it overwrites in place.
+
+```bash
+git pull && ./install.sh
 ```
 
 Then invoke in any Claude Code session:
